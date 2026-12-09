@@ -14,32 +14,7 @@
   <link rel="stylesheet" href="css/certifications.css" />
   <link rel="stylesheet" href="css/style.css?version=0.1">
 </head>
-<body>
-
-  <div id="app" class="vue-demo">
-    <h1>Vue Example</h1>
-    <p v-pre>The message is taken from 'data' inside the Vue instance by writing {{ message }} inside the div with id="app".</p>
-    <div class="vue-message">{{ message }}</div>
-
-    <h1>Example 'v-for' to create images and text</h1>
-    <p>The 'v-for' directive is used to create images and text based on the 'manyFoods' array in the Vue instance.</p>
-    <div class="food-list">
-      <figure v-for="x in manyFoods" :key="x.name">
-        <img v-bind:src="x.url" :alt="x.name">
-        <figcaption>{{ x.name }}</figcaption>
-      </figure>
-    </div>
-  </div>
   
-<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-<script src="js/vue.js"></script>
-  <script>
-    (function () {
-      var saved = null;
-      try { saved = localStorage.getItem('theme'); } catch (e) {}
-      document.documentElement.setAttribute('data-theme', saved || 'dark');
-    })();
-  </script>
 </head>
 
 <body>
@@ -711,6 +686,48 @@
 
   <script src="js/albums.js"></script>
   <script src="js/script.js"></script>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="js/vue.js"></script>
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.setAttribute('data-theme', saved || 'dark');
+    })();
+    </script>
+
+          <section class="card foods" id="foods">
+            <h2>Example 'v-for' to create images and text</h2>
+            <p>The 'v-for' directive is used to create images and text based on the 'manyFoods' array in the Vue instance.</p>
+
+            <div id="foodApp">
+                <div class="food-box">
+                    <figure v-for="x in manyFoods">
+                        <img v-bind:src="x.url">
+                        <figcaption>{{ x.name }}</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+  <script>
+  const foodApp = Vue.createApp({
+    data() {
+      return {
+        manyFoods: [
+          {name: 'Burrito', url: 'https://www.w3schools.com/vue/img_burrito.svg'},
+          {name: 'Salad', url: 'https://www.w3schools.com/vue/img_salad.svg'},
+          {name: 'Cake', url: 'https://www.w3schools.com/vue/img_cake.svg'},
+          {name: 'Soup', url: 'https://www.w3schools.com/vue/img_soup.svg'},
+          {name: 'Fish', url: 'https://www.w3schools.com/vue/img_fish.svg'},
+          {name: 'Pizza', url: 'https://www.w3schools.com/vue/img_pizza.svg'},
+          {name: 'Rice', url: 'https://www.w3schools.com/vue/img_rice.svg'}
+        ]
+      }
+    }
+  })
+  foodApp.mount('#foodApp')
+</script>
 
 </body>
 </html>
