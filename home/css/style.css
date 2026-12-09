@@ -1,9 +1,56 @@
- #app {
-      display: inline-block;
-      padding: 10px;
-      font-size: x-large;
-      background-color: rgb(7, 117, 136);
-    }
+#app > div {
+  border: solid black 1px;
+  width: 80%;
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+}
+
+figure {
+  width: 80px;
+  padding: 10px;
+  margin: 10px;
+  background-color: lightskyblue;
+  border-radius: 5px;
+}
+
+figcaption {
+  text-align: center;
+}
+
+img {
+  width: 100%;
+}
+
+body {
+  background-color: #2b2f36;
+  color: #f0f0f0;
+  font-family: Arial, sans-serif;
+  margin: 30px;
+}
+
+a {
+  color: #7fd1ae;
+}
+
+h1, h2 {
+  color: #7fd1ae;
+}
+
+.highlight {
+  font-weight: bold;
+  color: #7fd1ae;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #888;
+  padding: 6px 10px;
+}
 
 /* ==========================================================
    STYLE.CSS
